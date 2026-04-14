@@ -42,22 +42,6 @@ uvx ddgr --unsafe "query"            # Disable safe search
 uvx ddgr "filetype:pdf document"     # File type search
 ```
 
-### Omniprompt Keys (Interactive Mode)
-```
-n, p, f             Next, previous, first page
-index               Open result by index in browser
-o 1 2 3             Open indices 1, 2, 3 in browser
-o 1-5               Open range 1-5 in browser
-o a                 Open all results
-O [args]            Same as 'o' but force GUI browser
-d keywords          New search (prefix with 'd' to avoid conflict)
-x                   Toggle URL expansion
-c index             Copy URL to clipboard
-q, ^D, double Enter Exit
-?                   Show help
-*                   Any other input = new search keywords
-```
-
 ### Advanced Options
 ```bash
 uvx ddgr -p localhost:8118 "query"   # Use HTTPS proxy
@@ -67,78 +51,34 @@ uvx ddgr --url-handler urlhandler    # Custom URL handler script
 uvx ddgr --gui-browser "query"       # Force GUI browser for bangs
 ```
 
-## Examples
-
-### 1. Basic Search
-```bash
-uvx ddgr "hello world"
-```
-
-### 2. I'm Feeling Ducky (Open First Result Directly)
-```bash
-uvx ddgr -j "github ddgr"
-```
-
-### 3. DuckDuckGo Bangs
-```bash
-uvx ddgr !w wikipedia search         # Search Wikipedia
-uvx ddgr !w hello world             # Wikipedia search
-uvx ddgr !yt python tutorial        # YouTube search
-uvx ddgr !gh jarun                  # GitHub search
-```
-Bang syntax: `!<shortcut> <query>`
-
-### 4. Site-Specific Search
-```bash
-uvx ddgr -w github.com ddgr          # Search within github.com
-uvx ddgr -w amazon.com "laptop"     # Amazon product search
-```
-
-### 5. Time-Limited Search
-```bash
-uvx ddgr -t d "news"                # Last 24 hours
-uvx ddgr -t w "topic"               # Last week
-uvx ddgr -t m "topic"               # Last month
-uvx ddgr -t y "topic"               # Last year
-```
-
-### 6. Region-Specific Search
-```bash
-uvx ddgr -r in-en " cricket"        # India in English
-uvx ddgr -r uk-en " brexit"          # UK in English
-uvx ddgr -r de-de " politik"          # Germany in German
-```
-
-### 7. Quote Search
-```bash
-uvx ddgr "exact phrase here"
-```
-
-### 8. No-Prompt Mode (Scripting)
-```bash
-uvx ddgr --np "weather Tokyo"        # Returns results and exits
-uvx ddgr --np --json "query"         # JSON output for parsing
-```
-
-## Common Mistakes
-
-| Mistake | Correction |
-|---------|------------|
-| Forgetting `--np` in scripts | Add `--np` to exit immediately |
-| Bang `!` not escaped in shell | Use quotes: `uvx ddgr '!w query'` |
-| Asking for page 0 results | `-n 0` shows actual count fetched, not all results |
-| Safe search blocking results | Use `--unsafe` to disable |
-
-## Environment Variables
-
+### Environment Variables
 ```bash
 BROWSER=w3m uvx ddgr "query"         # Set text-based browser
 DDGR_COLORS=bjdxxy uvx ddgr "query" # Custom colors
 https_proxy=localhost:8118 uvx ddgr  # Use proxy
 ```
 
-## Installation
+## DuckDuckGo Bangs
+
+Bang syntax: `!<shortcut> <query>`
 
 ```bash
-uvx ddgr "query"                     # Run using uvx (only supported method)
+uvx ddgr !w wikipedia search         # Search Wikipedia
+uvx ddgr !yt python tutorial        # YouTube search
+uvx ddgr !gh jarun                  # GitHub search
 ```
+
+## Interactive Mode (Omniprompt)
+
+See [references/omniprompt.md](references/omniprompt.md) for full key reference:
+- `n/p/f` - Navigate pages
+- `o <index>` - Open result in browser
+- `c <index>` - Copy URL to clipboard
+- `q` or `^D` - Exit
+
+## Examples
+
+See [references/examples.md](references/examples.md) for detailed examples:
+- Basic and time-limited searches
+- Site-specific and region-specific searches
+- No-prompt mode for scripting
