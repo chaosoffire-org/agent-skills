@@ -1,0 +1,7 @@
+# Cross-Compilation
+
+```bash
+GOOS=linux GOARCH=amd64 go build
+GOOS=windows GOARCH=amd64 go build
+GOOS=darwin GOARCH=arm64 go build
+```
